@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="title">
+  <title id="title">Poll</title>
+  <rect x="8" y="8" width="32" height="32" rx="6" fill="#f3e5f5" stroke="#650580" stroke-width="3"/>
+  <rect x="16" y="26" width="4" height="8" rx="2" fill="#8e24aa"/>
+  <rect x="23" y="18" width="4" height="16" rx="2" fill="#ffcf33"/>
+  <rect x="30" y="13" width="4" height="21" rx="2" fill="#4a148c"/>
+</svg>

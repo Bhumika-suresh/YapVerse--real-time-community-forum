@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
+  <title id="title">YapVerse logo</title>
+  <desc id="desc">A purple chat bubble with a YV monogram.</desc>
+  <defs>
+    <linearGradient id="bg" x1="16" y1="10" x2="80" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f2c7ff"/>
+      <stop offset="0.48" stop-color="#9c27b0"/>
+      <stop offset="1" stop-color="#4a0062"/>
+    </linearGradient>
+  </defs>
+  <rect width="96" height="96" rx="24" fill="#650580"/>
+  <path d="M20 22h56c7.2 0 13 5.8 13 13v25c0 7.2-5.8 13-13 13H47L28 87v-14h-8c-7.2 0-13-5.8-13-13V35c0-7.2 5.8-13 13-13Z" fill="url(#bg)"/>
+  <path d="M30 35l11 18 11-18h9L45 60v13h-8V60L21 35h9Zm29 0 10 27 10-27h9L74 73H64L50 35h9Z" fill="#fff"/>
+  <circle cx="75" cy="25" r="7" fill="#ffcf33"/>
+</svg>

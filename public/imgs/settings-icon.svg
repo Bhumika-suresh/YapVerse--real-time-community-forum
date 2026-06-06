@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="title">
+  <title id="title">Settings</title>
+  <circle cx="24" cy="24" r="6" fill="#ffcf33"/>
+  <path d="M24 6v7M24 35v7M6 24h7M35 24h7M11.3 11.3l5 5M31.7 31.7l5 5M36.7 11.3l-5 5M16.3 31.7l-5 5" stroke="#650580" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="24" cy="24" r="14" fill="none" stroke="#8e24aa" stroke-width="3"/>
+</svg>

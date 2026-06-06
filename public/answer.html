@@ -1,0 +1,249 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quora Answer Page</title>
+    <style>
+                * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #f3e5f5;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #650580;
+            color: white;
+            padding: 10px 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar-left {
+            display: flex;
+            align-items: center;
+        }
+        .logo {
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+            border-radius: 20px;
+        }
+        .app-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-right: 35px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #ede7f6;
+            font-size: 16px;        
+        }
+        .search-bar {
+            width: 50%;
+            padding: 8px;
+            border-radius: 15px;
+            outline: none;
+            border: 1px solid #ce93d8;
+        }
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .nav-icons span {
+            font-size: 18px;
+            cursor: pointer;
+        }
+        .nav-links a, .nav-icons span {
+            text-decoration: none;
+            font-size: 18px;
+            margin-right: 15px;
+            cursor: pointer;
+            position: relative;
+        }
+        .nav-links a:hover::after, .nav-icons span:hover::after {
+            content: attr(title);
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: black;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+        .container {
+            display: flex;
+            justify-content: space-around;
+            padding: 25px 20px 20px;
+        }
+        .main-content {
+            width: 45%;
+        }
+        .section {
+            background-color: #D8BFD8;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+        .section h2 {
+            font-size: 20px;
+            color: #6a1b9a;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .question {
+            font-size: 16px;
+            font-weight: bold;
+            color: #4a148c;
+            margin-bottom: 10px;
+        }
+        .answer-btn {
+            background-color: #8e24aa;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .answer-btn:hover {
+            background-color: #7b1fa2;
+        }
+        .answer-request {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        .answer-request:last-child {
+            border-bottom: none;
+        }
+        .answer-request button {
+            background-color: #7b1fa2;
+            color: white;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .answer-request button:hover {
+            background-color: #6a1b9a;
+        }
+        hr {
+            border: 0;
+            height: 1px;
+            background: #ddd;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-left">
+            <a href="#"><img src="imgs/yapverse-logo.svg" alt="Logo" class="logo"></a>
+            <div class="app-name">YapVerse</div>
+            <div class="nav-links">
+                <a href="home_page.html" title="Home">&#127968;</a>
+                <a href="following.html" title="Following">&#128204;</a>
+                <a href="create_post.html" id="create-post-btn" title="Create Post">&#10133;</a>
+                <a href="space.html" title="Spaces">&#128193;</a>
+                <a href="answer.html" title="Answer/Chat">&#128172;</a>
+                <a href="trending.html" title="Trending Discussions">&#128293;</a>
+            </div>
+        </div>
+        <input type="text" class="search-bar" placeholder="Search questions...">
+        <div class="nav-icons">
+            <span title="Notifications" onclick="window.location.href='notifications.html'">&#128276;</span>
+            <span title="Profile" onclick="window.location.href='my_profile.html'">&#128100;</span>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="main-content">
+            <div class="section">
+                <h2>Questions for You</h2>
+                <div class="question">What is the importance of data structures in programming?</div>
+                <button class="answer-btn">Answer</button>
+                <hr>
+                <div class="question">How does machine learning impact real-world applications?</div>
+                <button class="answer-btn">Answer</button>
+                <hr>
+                <div class="question">Why do programmers love dark mode so much?</div>
+                <button class="answer-btn">Answer</button>
+                <hr>
+                <div class="question">Whatâ€™s the funniest bug you've ever encountered in your code?</div>
+                <button class="answer-btn">Answer</button>
+                <hr>
+                <div class="question">Which Marvel character do you think would be the best software engineer?</div>
+                <button class="answer-btn">Answer</button>
+                <hr>
+                <div class="question">What is the most underrated programming language, in your opinion?</div>
+                <button class="answer-btn">Answer</button>
+                <hr>
+                <div class="question">If you could automate one daily task with AI, what would it be?</div>
+                <button class="answer-btn">Answer</button>
+                <hr>
+                <div class="question">Whatâ€™s the weirdest error message you've ever seen?</div>
+                <button class="answer-btn">Answer</button>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="section">
+                <h2>Answer Requests</h2>
+                <div class="answer-request">
+                    <span>Can you explain the basics of quantum computing?</span>
+                </div>
+                <div class="answer-request">
+                    <span>What are some best practices for secure coding?</span>
+                </div>
+                <div class="answer-request">
+                    <span>If you could time travel to any period, which one would you choose and why?</span>
+                </div>
+                <div class="answer-request">
+                    <span>Why do people enjoy horror movies even though they scare them?</span>
+                </div>
+                <div class="answer-request">
+                    <span>What is the best way to learn a new programming language quickly?</span>
+                </div>
+                <div class="answer-request">
+                    <span>How does blockchain technology ensure security and transparency?</span>
+                </div>
+                <div class="answer-request">
+                    <span>What are the key differences between supervised and unsupervised learning?</span>
+                </div>
+                <div class="answer-request">
+                    <span>Whatâ€™s the most valuable lesson you've learned from debugging code?</span>
+                </div>
+                <div class="answer-request">
+                    <span>If you had to explain AI to a 5-year-old, how would you do it?</span>
+                </div>                
+            </div>
+        </div>
+    </div>
+    <script src="yapverse-interactions.js"></script>
+</body>
+</html>
+
+
+

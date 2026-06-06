@@ -1,0 +1,264 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    .video-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .video-container video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 120%;
+      max-width: 500px;
+      padding: 50px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border-radius: 10px;
+      box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+
+    h2, label, p, .signup-link {
+      color: #fff;
+    }
+
+    .input-group {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+
+    .input-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #dfaded;
+      border-radius: 5px;
+      outline: none;
+      font-size: 16px;
+      background: rgba(213, 132, 206, 0.1);
+      color: #ffffff;
+    }
+
+    input::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .verification-group input {
+      width: 50px;
+      margin-right: 5px;
+      text-align: center;
+      font-size: 20px;
+      background: rgba(213, 132, 206, 0.1);
+      border: 1px solid #dfaded;
+      color: #ffffff;
+      border-radius: 5px;
+      padding: 10px;
+    }
+
+    .btn {
+      width: 40%;
+      padding: 10px;
+      background-color: #dfaded;
+      color: rgb(0, 0, 0);
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 15px;
+    }
+
+    .btn:hover {
+      background-color: #8e24aa;
+      color: #ffffff;
+    }
+
+    .signup-link {
+      margin-top: 15px;
+      font-size: 16px;
+    }
+
+    .signup-link a {
+      color: #eab7f9;
+      text-decoration: underline;
+    }
+
+    .error-message {
+      color: #ff6b6b;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .info-text {
+      color: #b3e5fc;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="video-container">
+    <video autoplay loop muted>
+      <source src="https://v1.pinimg.com/videos/mc/720p/bc/44/b5/bc44b53f84bf3680c5ce610acfe11585.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <div class="container">
+    <h2>Login</h2>
+
+    <div class="input-group">
+      <label>Username</label>
+      <input type="text" id="username" placeholder="Username" required />
+    </div>
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Password" required />
+    </div>
+    <div class="input-group">
+      <label>Enter Verification Code</label>
+      <div class="verification-group">
+        <input type="text" maxlength="1" oninput="moveToNext(this, 'v2')" id="v1" placeholder="0">
+        <input type="text" maxlength="1" oninput="moveToNext(this, 'v3')" id="v2" placeholder="0">
+        <input type="text" maxlength="1" oninput="moveToNext(this, 'v4')" id="v3" placeholder="0">
+        <input type="text" maxlength="1" id="v4" placeholder="0">
+      </div>
+      <p class="info-text" id="otpInfoMessage">OTP will be sent to your registered email when you click Login</p>
+    </div>
+
+    <div id="loginErrorMessage" class="error-message"></div>
+
+    <button class="btn" onclick="handleLogin()">Login</button>
+
+    <p class="signup-link">Don't have an account? <a href="signup.html">Signup here</a></p>
+  </div>
+
+  <script>
+    let currentUserId = null;
+    let otpSent = false;
+
+    function moveToNext(current, nextFieldId) {
+      if (current.value.length === 1 && document.getElementById(nextFieldId)) {
+        document.getElementById(nextFieldId).focus();
+      }
+    }
+
+    function getOtp() {
+      return ['v1', 'v2', 'v3', 'v4'].map(id => document.getElementById(id).value).join('');
+    }
+
+    async function requestOTP() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const errorDiv = document.getElementById('loginErrorMessage');
+
+      const response = await fetch('/auth/login-request', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ username, password })
+      });
+
+      const data = await response.json();
+      if (!data.success) {
+        errorDiv.textContent = data.message || 'Login failed';
+        return false;
+      }
+
+      currentUserId = data.userId;
+      otpSent = true;
+      errorDiv.textContent = '';
+      document.getElementById('otpInfoMessage').textContent = data.message || 'Check your registered email for the 4-digit code';
+      document.getElementById('v1').focus();
+      return true;
+    }
+
+    async function verifyOTP() {
+      const otp = getOtp();
+      const errorDiv = document.getElementById('loginErrorMessage');
+
+      if (otp.length !== 4) {
+        errorDiv.textContent = 'Please enter all 4 digits';
+        return false;
+      }
+
+      const response = await fetch('/auth/verify-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ userId: currentUserId, otp })
+      });
+
+      const data = await response.json();
+      if (!data.success) {
+        errorDiv.textContent = data.message || 'OTP verification failed';
+        return false;
+      }
+
+      window.location.href = data.redirect || '/home_page.html';
+      return true;
+    }
+
+    async function handleLogin() {
+      const errorDiv = document.getElementById('loginErrorMessage');
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const otp = getOtp();
+
+      if (!username || !password) {
+        errorDiv.textContent = 'Please enter username and password';
+        return;
+      }
+
+      try {
+        if (!otpSent || otp.length < 4) {
+          await requestOTP();
+          if (otp.length === 4) {
+            await verifyOTP();
+          }
+          return;
+        }
+
+        await verifyOTP();
+      } catch (err) {
+        errorDiv.textContent = 'Error: ' + err.message;
+      }
+    }
+  </script>
+
+  <script src="yapverse-interactions.js"></script>
+</body>
+
+</html>
